@@ -84,7 +84,7 @@ export class HabiticaApi implements ICredentialType {
       },
 			qs: {
         'skipSSLCheck': '={{$credentials.SkipSSLCheck}}',
-    },
+      },
     },
   };
   test: ICredentialTestRequest = {
