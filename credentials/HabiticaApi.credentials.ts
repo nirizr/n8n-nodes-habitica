@@ -90,7 +90,7 @@ export class HabiticaApi implements ICredentialType {
   test: ICredentialTestRequest = {
     request: {
       baseURL: "={{$credentials.useSelfHosted ? $credentials.apiBaseUrl : '" + HABITICA_API_BASE_URL + "'}}",
-      url: 'tag',
+      url: 'tags',
     },
   };
 
