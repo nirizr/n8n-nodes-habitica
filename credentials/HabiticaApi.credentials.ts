@@ -46,6 +46,19 @@ export class HabiticaApi implements ICredentialType {
       },
       description: 'The base URL of your self-hosted Habitica instance. For example: https://my-habitica-instance.com/api/v3/',        
     },
+    {
+      displayName: 'SkipSSLCheck value',
+      name: 'SkipSSLCheck',
+      type: 'string',
+      default: "",      
+      placeholder: "",
+      displayOptions: {
+        show: {
+          useSelfHosted: [true],
+        },
+      },
+      description: 'If base URL of your self-hosted Habitica instance is HTTP, disabling SSL Check is required.',        
+    },
     // hidden AUTHOR_ID property
     {
       displayName: 'Author ID',
@@ -69,12 +82,15 @@ export class HabiticaApi implements ICredentialType {
         'x-api-user' : '={{$credentials.apiUserToken}}',
         'x-api-key' : '={{$credentials.apiKey}}',
       },
+			qs: {
+        'skipSSLCheck': '={{$credentials.SkipSSLCheck}}',
+    },
     },
   };
   test: ICredentialTestRequest = {
     request: {
       baseURL: "={{$credentials.useSelfHosted ? $credentials.apiBaseUrl : '" + HABITICA_API_BASE_URL + "'}}",
-      url: 'tags',
+      url: 'tag',
     },
   };
 
